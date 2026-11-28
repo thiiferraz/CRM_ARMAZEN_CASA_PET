@@ -3,8 +3,8 @@
 class Conexao {
     private static $host = 'localhost';
     private static $dbName = 'crm_armazem_casa_pet';
-    private static $usuario = 'root';
-    private static $senha = ''; // Altere se o seu MySQL exigir senha
+    private static $usuario = 'crm_app';
+    private static $senha = 'crm123';
     private static $charset = 'utf8mb4';
     private static $instancia = null;
 

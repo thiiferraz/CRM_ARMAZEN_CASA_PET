@@ -29,6 +29,7 @@ class Conexao {
 
             try {
                 self::$instancia = new PDO($dsn, self::$usuario, self::$senha, $opcoes);
+                self::$instancia->exec("SET NAMES utf8mb4 COLLATE utf8mb4_0900_ai_ci");
             } catch (PDOException $e) {
                 throw new RuntimeException(
                     'Falha ao conectar ao banco de dados MySQL (crm_armazem_casa_pet): ' . $e->getMessage(),

@@ -1,8 +1,7 @@
 -- ============================================================
 -- PROJETO: CRM & GESTÃO - ARMAZÉM CASA & PET
 -- Autor: Thiago Ferraz de Jesus — COLTEC / UFMG
--- SGBD: MySQL 8.0+ 
-
+-- SGBD: MySQL 8.0+
 -- ============================================================
 
 DROP DATABASE IF EXISTS crm_armazem_casa_pet;
@@ -10,6 +9,10 @@ DROP DATABASE IF EXISTS crm_armazem_casa_pet;
 CREATE DATABASE crm_armazem_casa_pet
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_0900_ai_ci;
+
+CREATE USER IF NOT EXISTS 'crm_app'@'localhost' IDENTIFIED BY 'crm123';
+GRANT ALL PRIVILEGES ON crm_armazem_casa_pet.* TO 'crm_app'@'localhost';
+FLUSH PRIVILEGES;
 
 USE crm_armazem_casa_pet;
 
@@ -445,10 +448,10 @@ INSERT INTO pets (id_cliente, nome, especie, raca, porte, data_nascimento, saude
 (2, 'Zeus', 'Cão',  'Pastor Alemão',    'Grande',  '2021-09-20', 'Consome Ração Granulada 15kg a cada 30 dias.');
 
 INSERT INTO categorias (nome_categoria, departamento, descricao) VALUES
-('Rações & Acessórios', 'Animais', 'Rações secas, petiscos, coleiras e higiene pet'),
-('Quitanda & Roça',     'Comida',  'Queijos artesanais, mel silvestre e biscoitos caseiros'),
-('Rotisseria',          'Comida',  'Assados e pratos prontos de fim de semana'),
-('Utilidades & Decoração', 'Casa', 'Itens artesanais e decoração para o lar');
+('Rações & Acessórios',    'Animais', 'Rações secas, petiscos, coleiras e higiene pet'),
+('Quitanda & Roça',        'Comida',  'Queijos artesanais, mel silvestre e biscoitos caseiros'),
+('Rotisseria',             'Comida',  'Assados e pratos prontos de fim de semana'),
+('Utilidades & Decoração', 'Casa',    'Itens artesanais e decoração para o lar');
 
 INSERT INTO preferes (id_cliente, id_categoria) VALUES
 (1, 1), (1, 2),
@@ -494,8 +497,23 @@ INSERT INTO entregas (id_venda, status_logistico, data_previsao, cep, logradouro
 (2, 'Entregue', DATE_SUB(CURDATE(), INTERVAL 26 DAY), '30140-071', 'Av. Afonso Pena', '1500', 'Centro', 'Belo Horizonte', 'MG');
 
 -- ============================================================
+-- CREDENCIAL DE LOGIN PARA TESTES LOCAIS
+-- ============================================================
+
+USE crm_armazem_casa_pet;
+
+INSERT INTO usuarios (id_usuario, id_nivel, nome, email, senha, telefone, ativo)
+VALUES (1, 1, 'Thiago Ferraz', 'thiago@armazemcasapet.com.br', '123', '(31) 99999-8888', 1)
+ON DUPLICATE KEY UPDATE
+    email = 'thiago@armazemcasapet.com.br',
+    senha = '123',
+    ativo = 1;
+
+-- ============================================================
 -- CONFERÊNCIA AUTOMÁTICA (VALIDE OS RESULTADOS NO WORKBENCH)
 -- ============================================================
+
+SELECT id_usuario, nome, email, ativo FROM usuarios;
 SELECT * FROM vw_relatorio_vendas_crm;
 SELECT * FROM vw_estoque_atual;
 SELECT * FROM vw_alertas_recompra;
